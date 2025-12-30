@@ -1,40 +1,24 @@
-import random
-from libs_welcome import welcome_message
-from libs_ruang import ruangan
+from games import cariLara
+from tools import count
+from library import libs_welcome
 
-welcome_message("WELCOME, COBA CARI RAMA!")
-
-nama_user = input("Masukkan nama kamu: ")
-while nama_user == "":
-    # print("Namamu mana?") #infinity
-    nama_user = input("Isi dulu namamu: ")
-
-while True:
-    ruang_kosong, ruang_rama, posisi_rama = ruangan()
-    print(f"\nHalo {nama_user}! Coba tebak, diruang mana rama berada?")
-    print(ruang_kosong)
-
-    pilihan_kamu = int(input(f"\nMasukkan pilihan {nama_user}(1 / 2 / 3 / 4): "))
-    while pilihan_kamu == pilihan_kamu > 4:
-        pilihan_kamu = int(input(f"\nMasukkan pilihan {nama_user}(1 / 2 / 3 / 4): "))
-
-    confirm = input(f"Apakah kamu yakin? [y/n] : ")
-    print(f"\n{ruang_rama}")
-
-    if confirm == "n":
-        print("Keluar dari program")
-        exit()     
-    elif confirm == "y":
-        if pilihan_kamu == posisi_rama:
-            print("Wah, kamu bertemu rama!")
-        else:
-            print(f"Sory, Rama lagi sibuk! Rama ada di ruang {posisi_rama}")
-    else:
-        print('Not valid input')
-        exit()
+def menu():
+    while True: 
+        user_option = int(input(f"Menu program:\n1. Games\n2. Penjumlahan\n3. Keluar\n\nsilahkan pilih: "))
         
-    play_again = input(f"\nApakah ingin melanjutkan game lagi? [y/n] : ")
-    if play_again == "n":
-        break
+        if user_option == 1:
+            cariLara.start()
+        elif user_option == 2:
+            count.count()
+        elif user_option == 3:
+            libs_welcome.exit_program()
+        else: 
+            print("Hanya boleh memilih yang ada dimenu")
+        
     
-print("Program selesai")
+def main():
+    libs_welcome.pc_name()
+    menu()
+    
+if __name__ == '__main__':
+    main()
